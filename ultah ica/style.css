@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffd6e0, #fff1f5);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* MUSIC */
+.music-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* SLIDER */
+.slider {
+  width: 90%;
+  max-width: 420px;
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.2);
+  text-align: center;
+  z-index: 10;
+}
+
+.slide {
+  display: none;
+  animation: fade .6s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+.date {
+  font-size: 14px;
+  color: #888;
+}
+
+.message {
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+.single-photo,
+video {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.nav button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* HEARTS */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  top: -20px;
+  font-size: 20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: scale(.95);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes fall {
+  to {transform: translateY(110vh); opacity: 0;}
+}

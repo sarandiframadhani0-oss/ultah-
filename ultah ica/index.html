@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ica 🤍</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOVE CONFETTI -->
+<div class="hearts"></div>
+
+<!-- MUSIK -->
+<audio id="musik" loop>
+  <source src="instrumental2.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- SLIDER -->
+<div class="slider">
+
+  <div class="slide active">
+    <h1>🎉 Selamat Ulang Tahun 🎉</h1>
+    <h2>Anisa Putri Wulandari</h2>
+    <p class="date">06 Februari 2006</p>
+    <p class="message" id="typing"></p>
+  </div>
+
+  <div class="slide">
+    <h2>🤍 tentang kamu</h2>
+    <img src="foto1.jpg" class="single-photo">
+  </div>
+
+  <div class="slide">
+    <h2>✨ yang selalu aku inget</h2>
+    <img src="foto2.jpg" class="single-photo">
+  </div>
+
+  <div class="slide">
+    <h2>💐 sederhana tapi berarti</h2>
+    <img src="foto3.jpg" class="single-photo">
+  </div>
+
+  <div class="slide">
+    <h2>🤍 selalu</h2>
+    <img src="foto4.jpg" class="single-photo">
+  </div>
+
+  <div class="slide">
+    <h2>🎥 sedikit kenangan</h2>
+    <video controls>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="slide">
+    <h2>🤍 untuk kamu</h2>
+    <video controls>
+      <source src="video2.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="nav">
+    <button onclick="prevSlide()">‹</button>
+    <button onclick="nextSlide()">›</button>
+  </div>
+
+</div>
+
+<script>
+/* MUSIK */
+const music = document.getElementById("musik");
+function toggleMusic() {
+  music.paused ? music.play() : music.pause();
+}
+
+/* TYPING */
+const text = `Selamat ulang tahun yaa manies 🤍  
+Semoga kamu selalu sehat, panjang umur, dan dikelilingi hal-hal baik.  
+Jangan gampang nyerah, jangan terlalu keras sama diri sendiri.  
+
+Maaf kalau aku belum bisa ngasih apa-apa yang besar,  
+aku cuma pengen kamu tau…  
+kamu berarti 🤍`;
+
+let i = 0;
+function typing() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 40);
+  }
+}
+typing();
+
+/* SLIDER */
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+function showSlide(n) {
+  slides.forEach(s => s.classList.remove("active"));
+  slides[n].classList.add("active");
+}
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+function prevSlide() {
+  index = (index - 1 + slides.length) % slides.length;
+  showSlide(index);
+}
+
+/* LOVE */
+const hearts = document.querySelector(".hearts");
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🤍";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  hearts.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
